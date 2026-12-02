@@ -14,7 +14,7 @@
 <style>
   :root {
     --bg: #0d0d10; --panel: #15151a; --line: #25252d; --text: #ecebe6; --dim: #8b8a92;
-    --gold: #d9b56b; --gold-soft: rgba(217,181,107,.12); --ok: #7fc8a0; --bad: #e07a6f;
+    --gold: #d9b56b; --gold-soft: rgba(217,181,107,.12); --bad: #e07a6f;
     --r: 14px;
     font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
@@ -25,107 +25,108 @@
     padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
     -webkit-tap-highlight-color: transparent;
   }
-  .wrap { max-width: 980px; margin: 0 auto; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
   header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   h1 { font-size: 22px; font-weight: 650; letter-spacing: .02em; margin: 0; }
   h1 span { color: var(--gold); }
   .sub { color: var(--dim); font-size: 13px; }
   .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-  @media (min-width: 860px) { .grid { grid-template-columns: 380px 1fr; align-items: start; } .input { position: sticky; top: 18px; } }
+  @media (min-width: 880px) { .grid { grid-template-columns: 390px 1fr; align-items: start; } .input { position: sticky; top: 18px; } }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; }
-  label.cap { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); margin: 0 0 8px; }
+  .cap { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--dim); margin: 0 0 8px; }
+  .cap-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .cap-row .cap { margin: 0; }
   textarea {
-    width: 100%; min-height: 220px; resize: vertical; background: #0f0f13; color: var(--text);
+    width: 100%; min-height: 170px; resize: vertical; background: #0f0f13; color: var(--text);
     border: 1px solid var(--line); border-radius: 10px; padding: 12px;
-    font: 14px/1.5 ui-monospace, "SF Mono", Consolas, monospace; outline: none;
+    font: 13px/1.5 ui-monospace, "SF Mono", Consolas, monospace; outline: none;
   }
   textarea:focus { border-color: var(--gold); }
   @media (max-width: 600px) { textarea { font-size: 16px; } }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-  .seg { display: inline-flex; background: #0f0f13; border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-  .seg button { border: 0; background: transparent; color: var(--dim); padding: 7px 11px; border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; }
+  .gap { margin-top: 16px; }
+  .seg { display: flex; background: #0f0f13; border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button { flex: 1; border: 0; background: transparent; color: var(--dim); padding: 8px 10px; border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; }
   .seg button.on { background: var(--gold-soft); color: var(--gold); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { border: 1px solid var(--line); background: #0f0f13; color: var(--dim); padding: 7px 13px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .chip { border: 1px solid var(--line); background: #0f0f13; color: var(--dim); padding: 8px 15px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
   .chip.on { background: var(--gold-soft); color: var(--gold); border-color: rgba(217,181,107,.45); }
-  .chip.none { opacity: .45; }
-  .btn { border: 1px solid var(--line); background: #1b1b21; color: var(--text); padding: 9px 14px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer; }
+  .chip.none:not(.on) { opacity: .45; }
+  .btn { border: 1px solid var(--line); background: #1b1b21; color: var(--text); padding: 8px 13px; border-radius: 10px; font: inherit; font-size: 13px; cursor: pointer; }
   .btn:hover { border-color: #3a3a44; }
-  .btn.gold { background: var(--gold); color: #17140c; border-color: var(--gold); font-weight: 600; }
+  .btn.sm { padding: 6px 11px; font-size: 12px; white-space: nowrap; }
   .btn.ghost { background: transparent; color: var(--dim); }
-  .check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dim); cursor: pointer; user-select: none; }
-  .check input { accent-color: var(--gold); }
-  .section-h { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 10px; }
-  .section-h h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0; font-weight: 600; }
-  .cards { display: grid; gap: 12px; margin-bottom: 22px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 12px 12px 14px; }
-  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .mkt { font-weight: 650; font-size: 15px; }
-  .count { color: var(--dim); font-size: 12px; margin-left: 6px; font-weight: 400; }
-  .out {
-    background: #0f0f13; border: 1px solid var(--line); border-radius: 9px; padding: 10px 11px;
-    font: 13px/1.55 ui-monospace, "SF Mono", Consolas, monospace; color: #d8d6cf;
-    word-break: break-word; white-space: pre-wrap; user-select: all; -webkit-user-select: all;
+  .btn.big { width: 100%; padding: 14px; font-size: 16px; font-weight: 650; background: var(--gold); color: #17140c; border-color: var(--gold); border-radius: 12px; }
+  .btn.big:disabled { opacity: .35; cursor: default; }
+  .status { margin-top: 10px; font-size: 13px; color: var(--dim); line-height: 1.45; }
+  .status b { color: var(--text); font-weight: 600; }
+  .status .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-weight: 600; font-size: 12px; }
+  .tv { background: var(--panel); border: 1px solid rgba(217,181,107,.35); border-radius: var(--r); padding: 14px; }
+  .tv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .tv-head h2 { margin: 0; font-size: 16px; font-weight: 650; }
+  .tv-head h2 span { color: var(--gold); }
+  .tv-head .meta { color: var(--dim); font-size: 12px; text-align: right; }
+  .preview {
+    background: #0f0f13; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-bottom: 12px;
+    font: 12.5px/1.6 ui-monospace, "SF Mono", Consolas, monospace; color: #d8d6cf;
+    white-space: pre-wrap; word-break: break-word; max-height: 190px; overflow: auto;
   }
-  .warn { color: var(--bad); font-size: 12px; margin-top: 8px; }
-  .empty { color: var(--dim); font-size: 14px; text-align: center; padding: 40px 10px; border: 1px dashed var(--line); border-radius: var(--r); }
+  .hint { color: var(--dim); font-size: 12px; margin-top: 10px; line-height: 1.5; }
+  .mkts { display: grid; gap: 12px; margin-top: 16px; }
+  .mcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+  .mcard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .mcard-top b { font-size: 15px; }
+  .mcard-top .count { color: var(--dim); font-size: 12px; margin-left: 6px; }
+  .lv { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; font-size: 13px; }
+  .lv .n { display: flex; align-items: center; gap: 8px; color: #cfcdc6; }
+  .lv .n i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+  .lv .p { font-variant-numeric: tabular-nums; text-align: right; font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+  .other { margin-top: 16px; }
+  .other summary { cursor: pointer; color: var(--dim); font-size: 13px; padding: 4px 2px; }
+  .other .preview { margin-top: 10px; }
+  .warn { color: var(--bad); font-size: 12px; margin-top: 10px; }
+  .empty { color: var(--dim); font-size: 14px; text-align: center; padding: 44px 14px; border: 1px dashed var(--line); border-radius: var(--r); line-height: 1.5; }
   .toast {
     position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
     background: var(--gold); color: #17140c; font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 999px;
     opacity: 0; transition: .2s; pointer-events: none;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  details { margin-top: 12px; color: var(--dim); font-size: 13px; }
-  details summary { cursor: pointer; }
-  details pre { background: #0f0f13; border: 1px solid var(--line); border-radius: 9px; padding: 10px; white-space: pre-wrap; color: #bdbbb4; font-size: 12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>Levels<span>.</span></h1>
-    <div class="sub">paste → copy → indicator</div>
+    <div class="sub" id="clock"></div>
   </header>
 
   <div class="grid">
     <div class="panel input">
-      <label class="cap" for="src">Paste your option levels</label>
-      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="EOD:
-NQ: Call Resistance=21500, Put Support=20800, HVL=21150
-GC: Call Resistance=4200, Put Support=4050, 1D Max=4180
+      <div class="cap-row">
+        <label class="cap" for="src">Discord post</label>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm" id="pasteNew">Paste new</button>
+          <button class="btn sm ghost" id="clear">Clear all</button>
+        </div>
+      </div>
+      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the whole post here, End of day and Intraday together.
 
-INTRADAY:
-NQ: GEX 1=21300, GEX 2=21250"></textarea>
+EOD
+GC: Call Resistance=3900, HVL=3710, GEX 1=3595 …
+NQ: …
+INTRADAY
+GC: …"></textarea>
 
-      <label class="cap" style="margin-top:14px">Markets <span style="text-transform:none;letter-spacing:0">— tap to pick one or more</span></label>
+      <div class="cap gap">Markets</div>
       <div class="chips" id="mkts"></div>
 
-      <label class="cap" style="margin-top:14px">Output format</label>
-      <div class="seg" id="fmt">
-        <button data-v="eq">GC: Name=Price</button>
-        <button data-v="pairs">Name, Price</button>
-        <button data-v="prices">Prices only</button>
+      <div class="cap gap">Session levels</div>
+      <div class="seg" id="sess">
+        <button data-v="auto">Auto</button>
+        <button data-v="eod">End of day</button>
+        <button data-v="intraday">Intraday</button>
       </div>
-
-      <div class="row">
-        <label class="check"><input type="checkbox" id="sort"> Sort high → low</label>
-        <label class="check"><input type="checkbox" id="dedupe" checked> Drop duplicates</label>
-      </div>
-
-      <div class="row">
-        <button class="btn gold" id="copyAll">Copy all</button>
-        <button class="btn" id="pasteBtn">Paste from clipboard</button>
-        <button class="btn ghost" id="clear">Clear</button>
-      </div>
-
-      <details>
-        <summary>What can I paste?</summary>
-        <pre>Headers: EOD / End of day / INTRADAY on their own line.
-Market lines: "NQ: name=price, name=price"
-  (any 1–6 letter ticker: NQ, ES, GC, SI, CL, SPX, QQQ…)
-Separators: = or : or ,  →  "HVL=21150", "HVL: 21150", "HVL, 21150"
-Lines with no ticker go under "Levels".</pre>
-      </details>
+      <div class="status" id="status"></div>
     </div>
 
     <div id="results"></div>
@@ -138,133 +139,171 @@ const $ = s => document.querySelector(s);
 const src = $('#src'), results = $('#results');
 const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
                 set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-let fmt = store.get('lv_fmt2', 'eq');
-let picked = new Set(JSON.parse(store.get('lv_mkts', '["GC","NQ","ES"]')));
 const CORE = ['GC', 'NQ', 'ES'];
+let picked = new Set(JSON.parse(store.get('lv_mkts', '["GC","NQ","ES"]')));
+let sessMode = store.get('lv_sess', 'auto');
 src.value = store.get('lv_src', '');
-$('#sort').checked = store.get('lv_sort', '0') === '1';
-$('#dedupe').checked = store.get('lv_dedupe', '1') === '1';
 
-const SECTIONS = { eod: 'End of day', intraday: 'Intraday', none: 'Levels' };
+const NAMES = { eod: 'End of day', intraday: 'Intraday' };
 
-// Tidy common names so they look the same every day.
+// Same colors as the Aegis "Manual Option Levels" defaults, so the preview matches the chart.
+function colorOf(name) {
+  const u = name.toUpperCase().replace(/\s/g, ''), z = /0DTE|ODTE/.test(u);
+  const g = u.match(/^GEX(\d+)$/);
+  if (g) { const k = +g[1]; return k <= 1 ? '#26C6DA' : k <= 3 ? '#4DD0E1' : k <= 6 ? '#42A5F5' : '#BA68C8'; }
+  if (u.includes('HVL')) return z ? '#FF9800' : '#FFEB3B';
+  if (u.includes('1DMAX')) return '#FF5252';
+  if (u.includes('1DMIN')) return '#66BB6A';
+  if (u.includes('CALLRES')) return z ? '#F06292' : '#FF4081';
+  if (u.includes('PUTSUP')) return z ? '#F06292' : '#EC407A';
+  if (u.includes('GAMMAWALL')) return '#F06292';
+  return '#FF4081';
+}
+
+// One spelling for every level, written the way the indicator reads them.
 function tidyName(n) {
-  n = n.replace(/\s+/g, ' ').trim().replace(/^[-–•*]\s*/, '');
-  const k = n.toLowerCase().replace(/[\s_.\-]/g, '');
-  const map = { hvl: 'HVL', hvl0dte: 'HVL 0DTE', '1dmax': '1D Max', '1dmin': '1D Min',
+  n = n.replace(/\s+/g, ' ').trim().replace(/^[-–•*>\s]+/, '');
+  const k = n.toLowerCase().replace(/[\s_.\-]/g, '').replace(/odte/g, '0dte');
+  const map = { hvl: 'HVL', hvl0dte: 'HVL 0DTE', '1dmax': '1D Max', '1dmin': '1D Min', max1d: '1D Max', min1d: '1D Min',
     callres: 'Call Resistance', callresistance: 'Call Resistance', putsup: 'Put Support', putsupport: 'Put Support',
     callres0dte: 'Call Resistance 0DTE', callresistance0dte: 'Call Resistance 0DTE',
-    putsup0dte: 'Put Support 0DTE', putsupport0dte: 'Put Support 0DTE', gammawall0dte: 'Gamma Wall 0DTE', gw0dte: 'Gamma Wall 0DTE' };
+    putsup0dte: 'Put Support 0DTE', putsupport0dte: 'Put Support 0DTE',
+    gammawall0dte: 'Gamma Wall 0DTE', gammawall: 'Gamma Wall 0DTE', gw0dte: 'Gamma Wall 0DTE' };
   if (map[k]) return map[k];
   const g = k.match(/^gex(\d+)$/);
-  if (g) return 'GEX' + +g[1];
+  if (g) return 'GEX ' + +g[1];
   return n;
 }
 
-// name [=:,] price   — names may start with a digit ("1D Max")
+// Undo anything apps add when sharing text: %20, zero-width spaces, Discord bold/code marks.
+function cleanText(t) {
+  t = t.replace(/%([0-9A-Fa-f]{2})/g, (m, h) => { const c = parseInt(h, 16); return c >= 32 && c < 127 ? String.fromCharCode(c) : m; });
+  return t.replace(/[​-‍﻿ ]/g, ' ').replace(/\*\*|__|`|~~/g, '');
+}
+
 const PAIR = /([0-9]*[A-Za-z][A-Za-z0-9 .\-_\/]*?)\s*[=:,]\s*\$?\s*(-?\d+(?:,\d{3})*(?:\.\d+)?)(?=\s*(?:[,;|\n]|$|\s[A-Za-z0-9]))/g;
 
 function parseBody(body) {
   const lv = [];
   for (const m of body.matchAll(PAIR)) {
-    const price = parseFloat(m[2].replace(/,(?=\d{3}\b)/g, ''));
-    if (!isFinite(price)) continue;
-    lv.push({ name: tidyName(m[1].replace(/^[,;\s]+/, '')), price, raw: m[2] });
+    const price = parseFloat(m[2].replace(/,/g, ''));
+    if (isFinite(price)) lv.push({ name: tidyName(m[1].replace(/^[,;\s]+/, '')), price });
   }
   return lv;
 }
 
 function parse(text) {
-  const groups = []; // {section, market, levels[]}
-  const unread = [];
-  let section = 'none';
-  const find = (s, mk) => groups.find(g => g.section === s && g.market === mk) ||
-    (groups.push({ section: s, market: mk, levels: [] }), groups[groups.length - 1]);
-  for (const raw of text.split(/\r?\n/)) {
+  const data = { eod: {}, intraday: {} }, unread = [];
+  let section = null, market = null, sawHeader = false;
+  for (const raw of cleanText(text).split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
-    const head = line.replace(/[:\-–=#*\s]+$/, '').replace(/^[#*\s]+/, '').toLowerCase();
-    if (/^(eod|end of day|end-of-day|daily)$/.test(head)) { section = 'eod'; continue; }
-    if (/^(intraday|intra day|intra-day|0dte)$/.test(head)) { section = 'intraday'; continue; }
-    const m = line.match(/^\$?([A-Za-z]{1,6}\d{0,2}!?)\s*[:\-–]\s*(.+)$/);
-    let market = 'Levels', body = line;
-    if (m && /\d/.test(m[2]) && !/^\s*-?\d/.test(m[2]) && parseBody(m[2]).length) {
-      market = m[1].toUpperCase(); body = m[2];
+    const pairs = parseBody(line);
+    if (!pairs.length || /^[^=]*$/.test(line) && /intra|eod|end.of.day/i.test(line) && !/\d{3,}/.test(line)) {
+      if (/intra/i.test(line)) { section = 'intraday'; sawHeader = true; continue; }
+      if (/\beod\b|end.of.day/i.test(line)) { section = 'eod'; sawHeader = true; continue; }
     }
+    // "GC" or "GC:" alone on a line → following lines belong to GC
+    const solo = line.match(/^\$?([A-Za-z]{1,6}\d{0,2}!?)\s*:?$/);
+    if (solo && !pairs.length) { market = solo[1].toUpperCase(); continue; }
+    const m = line.match(/^\$?([A-Za-z]{1,6}\d{0,2}!?)\s*[:\-–]\s*(.+)$/);
+    let mk = market || 'Levels', body = line;
+    if (m && !/^\s*-?\d/.test(m[2]) && parseBody(m[2]).length) { mk = m[1].toUpperCase(); body = m[2]; market = null; }
     const lv = parseBody(body);
     if (!lv.length) { unread.push(line); continue; }
-    find(section, market).levels.push(...lv);
+    const sec = section || 'eod';
+    (data[sec][mk] ||= []).push(...lv);
   }
-  return { groups, unread };
+  return { data, unread, sawHeader };
 }
 
-function fmtPrice(p) { return String(+p.toFixed(4)); }
+// Highest first, exact repeats dropped.
+function tidyList(levels) {
+  const seen = new Set();
+  return levels.filter(l => { const k = l.name + '|' + l.price; if (seen.has(k)) return false; seen.add(k); return true; })
+    .map((l, i) => ({ ...l, i })).sort((a, b) => b.price - a.price || a.i - b.i);
+}
+const fmtP = p => String(+p.toFixed(4));
+const lineFor = (mk, levels) => (mk === 'Levels' ? '' : mk + ': ') + tidyList(levels).map(l => `${l.name}=${fmtP(l.price)}`).join(', ');
 
-function render() {
-  store.set('lv_src', src.value); store.set('lv_fmt2', fmt); store.set('lv_mkts', JSON.stringify([...picked]));
-  store.set('lv_sort', $('#sort').checked ? '1' : '0'); store.set('lv_dedupe', $('#dedupe').checked ? '1' : '0');
-  document.querySelectorAll('#fmt button').forEach(b => b.classList.toggle('on', b.dataset.v === fmt));
-
-  const parsed = parse(src.value);
-  const unread = parsed.unread;
-  const found = [...new Set(parsed.groups.map(g => g.market))];
-  const chips = [...new Set([...CORE, ...found])];
-  const allOn = chips.every(m => picked.has(m));
-  $('#mkts').innerHTML = `<button class="chip ${allOn ? 'on' : ''}" data-all="1">All</button>` +
-    chips.map(m => `<button class="chip ${picked.has(m) ? 'on' : ''} ${found.includes(m) ? '' : 'none'}" data-m="${esc(m)}">${esc(m)}</button>`).join('');
-  $('#mkts')._chips = chips;
-  const groups = parsed.groups.filter(g => picked.has(g.market));
-  if (!groups.length) {
-    results.innerHTML = `<div class="empty">${parsed.groups.length ? 'None of the markets you picked are in this paste — tap a market on the left.' : src.value.trim() ? 'Couldn\'t find any levels in that paste.' : 'Paste your levels on the left — the copy-ready lines show up here.'}</div>`;
-    return;
-  }
-  let html = '';
-  for (const sec of ['eod', 'intraday', 'none']) {
-    const gs = groups.filter(g => g.section === sec);
-    if (!gs.length) continue;
-    html += `<div class="section-h"><h2>${SECTIONS[sec]}</h2><button class="btn ghost" data-copysec="${sec}">Copy section</button></div><div class="cards">`;
-    for (const g of gs) {
-      const text = outText(g.levels, g.market);
-      html += `<div class="card"><div class="card-top"><div class="mkt">${esc(g.market)}<span class="count">${cleanLevels(g.levels).length} levels</span></div>
-        <button class="btn" data-copy="${esc(text)}">Copy</button></div><div class="out">${esc(text)}</div></div>`;
-    }
-    html += `</div>`;
-  }
-  if (unread.length) html += `<div class="warn">Skipped ${unread.length} line(s) with no levels: ${unread.map(esc).join(' · ')}</div>`;
-  results.innerHTML = html;
-  results._groups = groups;
+// Session clock (New York time). NY session 9:30–17:00 ET Mon–Fri uses Intraday; everything else uses End of day.
+function nyNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: false })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  const h = +p.hour % 24, m = +p.minute, mins = h * 60 + m, wk = p.weekday;
+  const weekend = wk === 'Sat' || (wk === 'Sun' && mins < 18 * 60) || (wk === 'Fri' && mins >= 17 * 60);
+  let name;
+  if (weekend) name = 'Weekend';
+  else if (mins >= 570 && mins < 1020) name = 'New York';
+  else if (mins >= 1020 && mins < 1080) name = 'Break';
+  else if (mins >= 1080 || mins < 180) name = 'Asia';
+  else name = 'London';
+  const t = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  return { name, t, wantIntraday: name === 'New York' };
 }
 
-function cleanLevels(levels) {
-  let lv = levels.slice();
-  if ($('#dedupe').checked) {
-    const seen = new Set();
-    lv = lv.filter(l => { const k = fmt === 'prices' ? l.price : l.name + '|' + l.price; if (seen.has(k)) return false; seen.add(k); return true; });
-  }
-  if ($('#sort').checked) lv.sort((a, b) => b.price - a.price);
-  return lv;
-}
-
-function outText(levels, market, forceTicker) {
-  const lv = cleanLevels(levels);
-  const tick = market && market !== 'Levels' ? market + ': ' : '';
-  if (fmt === 'prices') return (forceTicker ? tick : '') + lv.map(l => fmtPrice(l.price)).join(', ');
-  if (fmt === 'eq') return tick + lv.map(l => `${l.name}=${fmtPrice(l.price)}`).join(', ');
-  return tick + lv.map(l => `${l.name}, ${fmtPrice(l.price)}`).join(', ');
-}
-
-function sectionText(sec) {
-  return (results._groups || []).filter(g => g.section === sec)
-    .filter(g => picked.has(g.market)).map(g => outText(g.levels, g.market, true)).join('\n');
-}
-
-function allText() {
-  return ['eod', 'intraday', 'none'].map(s => {
-    const t = sectionText(s); return t ? (s === 'none' ? t : `${SECTIONS[s].toUpperCase()}\n${t}`) : '';
-  }).filter(Boolean).join('\n\n');
+function chooseSession(parsed) {
+  const has = s => Object.keys(parsed.data[s]).length > 0;
+  const ny = nyNow();
+  if (sessMode !== 'auto') return { sec: sessMode, why: 'picked by you', ny, missing: !has(sessMode) };
+  if (ny.wantIntraday && has('intraday')) return { sec: 'intraday', why: 'New York session', ny };
+  if (ny.wantIntraday && !has('intraday')) return { sec: 'eod', why: 'no Intraday levels pasted yet', ny };
+  if (has('eod')) return { sec: 'eod', why: ny.name === 'Weekend' ? 'weekend' : ny.name + ' session', ny };
+  return { sec: 'intraday', why: 'only Intraday levels pasted', ny };
 }
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+let current = '', otherText = '';
+function render() {
+  store.set('lv_src', src.value); store.set('lv_mkts', JSON.stringify([...picked])); store.set('lv_sess', sessMode);
+  document.querySelectorAll('#sess button').forEach(b => b.classList.toggle('on', b.dataset.v === sessMode));
+
+  const parsed = parse(src.value);
+  const found = [...new Set([...Object.keys(parsed.data.eod), ...Object.keys(parsed.data.intraday)])];
+  const chips = [...new Set([...CORE, ...found])];
+  $('#mkts').innerHTML = chips.map(m => `<button class="chip ${picked.has(m) ? 'on' : ''} ${found.includes(m) ? '' : 'none'}" data-m="${esc(m)}">${esc(m)}</button>`).join('');
+
+  const ch = chooseSession(parsed);
+  $('#clock').textContent = `${ch.ny.t} New York · ${ch.ny.name}`;
+  $('#status').innerHTML = found.length
+    ? `Using <span class="pill">${NAMES[ch.sec]}</span> — ${esc(ch.why)}.${sessMode === 'auto' ? ' Switches to Intraday at 9:30 AM and back to End of day at 5 PM New York time.' : ''}`
+    : `Auto uses <b>Intraday</b> in the New York session (9:30 AM–5 PM ET) and <b>End of day</b> in Asia, London and overnight.`;
+
+  if (!found.length) {
+    results.innerHTML = `<div class="empty">${src.value.trim() ? 'Couldn\'t find any levels in that paste.' : 'Copy the levels post from Discord, then tap <b>Paste new</b>.<br>The TradingView-ready text shows up here.'}</div>`;
+    current = ''; return;
+  }
+
+  const sec = ch.sec, other = sec === 'eod' ? 'intraday' : 'eod';
+  const order = mk => { const i = CORE.indexOf(mk); return i < 0 ? 99 : i; };
+  const mkList = s => Object.keys(parsed.data[s]).filter(mk => picked.has(mk) || mk === 'Levels').sort((a, b) => order(a) - order(b));
+  const use = mkList(sec), otherUse = mkList(other);
+  current = use.map(mk => lineFor(mk, parsed.data[sec][mk])).join('\n');
+  otherText = otherUse.map(mk => lineFor(mk, parsed.data[other][mk])).join('\n');
+  const missingPicked = [...picked].filter(mk => found.includes(mk) && !parsed.data[sec][mk]);
+
+  let html = `<div class="tv">
+    <div class="tv-head"><h2>For TradingView · <span>${NAMES[sec]}</span></h2><div class="meta">${use.length ? esc(use.join(' · ')) : 'no markets picked'}</div></div>
+    <div class="preview">${current ? esc(current) : 'Pick a market on the left.'}</div>
+    <button class="btn big" id="copyTV" ${current ? '' : 'disabled'}>Copy for TradingView</button>
+    <div class="hint">In TradingView: Aegis settings → <b>Manual option levels</b> → select everything in the box → paste → OK. Each chart only draws its own line (GC on gold, NQ on Nasdaq, ES on S&amp;P).</div>
+    ${missingPicked.length ? `<div class="warn">${esc(missingPicked.join(', '))} has no ${NAMES[sec]} levels in this paste.</div>` : ''}
+  </div>`;
+
+  html += `<div class="mkts">` + use.map(mk => {
+    const lv = tidyList(parsed.data[sec][mk]);
+    return `<div class="mcard"><div class="mcard-top"><div><b>${esc(mk)}</b><span class="count">${lv.length} levels</span></div>
+      <button class="btn sm" data-one="${esc(mk)}">Copy ${esc(mk)} only</button></div>
+      <div class="lv">${lv.map(l => `<div class="n"><i style="background:${colorOf(l.name)}"></i>${esc(l.name)}</div><div class="p">${fmtP(l.price)}</div>`).join('')}</div></div>`;
+  }).join('') + `</div>`;
+
+  if (otherText) html += `<details class="other"><summary>${NAMES[other]} levels are in the paste too — tap to see or copy them instead</summary>
+    <div class="preview">${esc(otherText)}</div><button class="btn" id="copyOther">Copy ${NAMES[other]} instead</button></details>`;
+  if (parsed.unread.length) html += `<div class="warn">Skipped ${parsed.unread.length} line(s) with no levels: ${parsed.unread.slice(0, 6).map(esc).join(' · ')}</div>`;
+  results.innerHTML = html;
+  results._p = { parsed, sec };
+}
 
 let toastT;
 async function copy(text, label = 'Copied') {
@@ -275,31 +314,28 @@ async function copy(text, label = 'Copied') {
     document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
   }
   const el = $('#toast'); el.textContent = label; el.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1300);
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1400);
 }
 
 results.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.copy != null) copy(b.dataset.copy);
-  if (b.dataset.copysec) copy(sectionText(b.dataset.copysec), 'Section copied');
+  if (b.id === 'copyTV') copy(current, 'Copied — paste into TradingView');
+  if (b.id === 'copyOther') copy(otherText, 'Copied');
+  if (b.dataset.one) { const { parsed, sec } = results._p; copy(lineFor(b.dataset.one, parsed.data[sec][b.dataset.one]), b.dataset.one + ' copied'); }
 });
 $('#mkts').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const chips = $('#mkts')._chips || CORE;
-  if (b.dataset.all) { const allOn = chips.every(m => picked.has(m)); chips.forEach(m => allOn ? picked.delete(m) : picked.add(m)); }
-  else picked.has(b.dataset.m) ? picked.delete(b.dataset.m) : picked.add(b.dataset.m);
+  picked.has(b.dataset.m) ? picked.delete(b.dataset.m) : picked.add(b.dataset.m);
   render();
 });
-$('#fmt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fmt = b.dataset.v; render(); } });
+$('#sess').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sessMode = b.dataset.v; render(); } });
 src.addEventListener('input', render);
-$('#sort').addEventListener('change', render);
-$('#dedupe').addEventListener('change', render);
-$('#copyAll').addEventListener('click', () => copy(allText(), 'All copied'));
 $('#clear').addEventListener('click', () => { src.value = ''; render(); src.focus(); });
-$('#pasteBtn').addEventListener('click', async () => {
-  try { src.value = await navigator.clipboard.readText(); render(); }
-  catch { src.focus(); copy('', ''); alert('Your browser blocked clipboard reading — long-press the box and choose Paste.'); }
+$('#pasteNew').addEventListener('click', async () => {
+  try { const t = await navigator.clipboard.readText(); src.value = t; render(); }
+  catch { src.value = ''; render(); src.focus(); alert('Your browser blocked reading the clipboard. The box is cleared — long-press it and tap Paste.'); }
 });
+setInterval(render, 60000);
 render();
 </script>
 </body>
