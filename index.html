@@ -135,6 +135,20 @@ GC: …"></textarea>
 <div class="toast" id="toast">Copied</div>
 
 <script>
+// Bump with every release (and version.txt). The page checks version.txt and reloads itself
+// when a newer one is out, so the home-screen app never keeps running an old copy.
+const APP_VERSION = '5';
+async function checkUpdate() {
+  try {
+    const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim();
+    if (v && v !== APP_VERSION && !sessionStorage.getItem('lv_tried_' + v)) {
+      sessionStorage.setItem('lv_tried_' + v, '1');
+      location.replace(location.pathname + '?v=' + v);
+    }
+  } catch {}
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
 const $ = s => document.querySelector(s);
 const src = $('#src'), results = $('#results');
 const store = { get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
@@ -270,7 +284,7 @@ function render() {
   $('#mkts').innerHTML = chips.map(m => `<button class="chip ${picked.has(m) ? 'on' : ''} ${found.includes(m) ? '' : 'none'}" data-m="${esc(m)}">${esc(m)}</button>`).join('');
 
   const ch = chooseSession(parsed);
-  $('#clock').textContent = `${ch.ny.t} New York · ${ch.ny.name}`;
+  $('#clock').textContent = `${ch.ny.t} New York · ${ch.ny.name} · v${APP_VERSION}`;
   $('#status').innerHTML = found.length
     ? `Using <span class="pill">${NAMES[ch.sec]}</span> — ${esc(ch.why)}.${sessMode === 'auto' ? ' Switches to Intraday at 9:30 AM and back to End of day at 5 PM New York time.' : ''}`
     : `Auto uses <b>Intraday</b> in the New York session (9:30 AM–5 PM ET) and <b>End of day</b> in Asia, London and overnight.`;
@@ -292,7 +306,7 @@ function render() {
     <div class="tv-head"><h2>For TradingView · <span>${NAMES[sec]}</span></h2><div class="meta">${use.length ? esc(use.join(' · ')) : 'no markets picked'}</div></div>
     <div class="preview">${current ? esc(showLines(current)) : 'Pick a market on the left.'}</div>
     <button class="btn big" id="copyTV" ${current ? '' : 'disabled'}>Copy for TradingView</button>
-    <div class="hint">In TradingView: Aegis settings → <b>Manual option levels</b> → select everything in the box → paste → OK. Each chart only draws its own line (GC on gold, NQ on Nasdaq, ES on S&amp;P).</div>
+    <div class="hint">In TradingView: Aegis settings → <b>Manual option levels</b> → select everything in the box → paste → OK. Each chart only draws its own line (GC on gold, NQ on Nasdaq, ES on S&amp;P).<br>Names are written without spaces (GEX7, CallResistance) on purpose: it stops iPhone adding %20, and Aegis gives the same colors and score.</div>
     ${missingPicked.length ? `<div class="warn">${esc(missingPicked.join(', '))} has no ${NAMES[sec]} levels in this paste.</div>` : ''}
   </div>`;
 
