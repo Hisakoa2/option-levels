@@ -105,8 +105,8 @@
       <div class="cap-row">
         <label class="cap" for="src">Discord post</label>
         <div style="display:flex;gap:6px">
-          <button class="btn sm" id="pasteNew">Paste new</button>
-          <button class="btn sm ghost" id="clear">Clear all</button>
+          <button class="btn sm" id="pasteNew" style="background:var(--gold);color:#17140c;border-color:var(--gold);font-weight:600">Clear &amp; paste</button>
+          <button class="btn sm ghost" id="clear">Clear</button>
         </div>
       </div>
       <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the whole post here, End of day and Intraday together.
@@ -224,7 +224,12 @@ function tidyList(levels) {
     .map((l, i) => ({ ...l, i })).sort((a, b) => b.price - a.price || a.i - b.i);
 }
 const fmtP = p => String(+p.toFixed(4));
-const lineFor = (mk, levels) => (mk === 'Levels' ? '' : mk + ': ') + tidyList(levels).map(l => `${l.name}=${fmtP(l.price)}`).join(', ');
+// TradingView text. No spaces and no line breaks on purpose: iPhone turns copied text that starts
+// with "GC:" into a web link, and TradingView then pastes it with every space as %20. With only
+// letters, digits and = , . : ; nothing can be changed. Aegis ignores spaces in names and reads ";" as a new line.
+const lineFor = (mk, levels) => (mk === 'Levels' ? '' : mk + ':') + tidyList(levels).map(l => `${l.name.replace(/\s+/g, '')}=${fmtP(l.price)}`).join(',');
+const joinLines = lines => lines.join(';');
+const showLines = text => text.replace(/;/g, ';\n').replace(/,/g, ', ');
 
 // Session clock (New York time). NY session 9:30–17:00 ET Mon–Fri uses Intraday; everything else uses End of day.
 function nyNow() {
@@ -271,7 +276,7 @@ function render() {
     : `Auto uses <b>Intraday</b> in the New York session (9:30 AM–5 PM ET) and <b>End of day</b> in Asia, London and overnight.`;
 
   if (!found.length) {
-    results.innerHTML = `<div class="empty">${src.value.trim() ? 'Couldn\'t find any levels in that paste.' : 'Copy the levels post from Discord, then tap <b>Paste new</b>.<br>The TradingView-ready text shows up here.'}</div>`;
+    results.innerHTML = `<div class="empty">${src.value.trim() ? 'Couldn\'t find any levels in that paste.' : 'Copy the levels post from Discord, then tap <b>Clear &amp; paste</b>.<br>The TradingView-ready text shows up here.'}</div>`;
     current = ''; return;
   }
 
@@ -279,13 +284,13 @@ function render() {
   const order = mk => { const i = CORE.indexOf(mk); return i < 0 ? 99 : i; };
   const mkList = s => Object.keys(parsed.data[s]).filter(mk => picked.has(mk) || mk === 'Levels').sort((a, b) => order(a) - order(b));
   const use = mkList(sec), otherUse = mkList(other);
-  current = use.map(mk => lineFor(mk, parsed.data[sec][mk])).join('\n');
-  otherText = otherUse.map(mk => lineFor(mk, parsed.data[other][mk])).join('\n');
+  current = joinLines(use.map(mk => lineFor(mk, parsed.data[sec][mk])));
+  otherText = joinLines(otherUse.map(mk => lineFor(mk, parsed.data[other][mk])));
   const missingPicked = [...picked].filter(mk => found.includes(mk) && !parsed.data[sec][mk]);
 
   let html = `<div class="tv">
     <div class="tv-head"><h2>For TradingView · <span>${NAMES[sec]}</span></h2><div class="meta">${use.length ? esc(use.join(' · ')) : 'no markets picked'}</div></div>
-    <div class="preview">${current ? esc(current) : 'Pick a market on the left.'}</div>
+    <div class="preview">${current ? esc(showLines(current)) : 'Pick a market on the left.'}</div>
     <button class="btn big" id="copyTV" ${current ? '' : 'disabled'}>Copy for TradingView</button>
     <div class="hint">In TradingView: Aegis settings → <b>Manual option levels</b> → select everything in the box → paste → OK. Each chart only draws its own line (GC on gold, NQ on Nasdaq, ES on S&amp;P).</div>
     ${missingPicked.length ? `<div class="warn">${esc(missingPicked.join(', '))} has no ${NAMES[sec]} levels in this paste.</div>` : ''}
@@ -299,7 +304,7 @@ function render() {
   }).join('') + `</div>`;
 
   if (otherText) html += `<details class="other"><summary>${NAMES[other]} levels are in the paste too — tap to see or copy them instead</summary>
-    <div class="preview">${esc(otherText)}</div><button class="btn" id="copyOther">Copy ${NAMES[other]} instead</button></details>`;
+    <div class="preview">${esc(showLines(otherText))}</div><button class="btn" id="copyOther">Copy ${NAMES[other]} instead</button></details>`;
   if (parsed.unread.length) html += `<div class="warn">Skipped ${parsed.unread.length} line(s) with no levels: ${parsed.unread.slice(0, 6).map(esc).join(' · ')}</div>`;
   results.innerHTML = html;
   results._p = { parsed, sec };
