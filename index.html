@@ -137,7 +137,7 @@ GC: …"></textarea>
 <script>
 // Bump with every release (and version.txt). The page checks version.txt and reloads itself
 // when a newer one is out, so the home-screen app never keeps running an old copy.
-const APP_VERSION = '5';
+const APP_VERSION = '6';
 async function checkUpdate() {
   try {
     const v = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim();
@@ -332,8 +332,11 @@ async function copy(text, label = 'Copied') {
     const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
     document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
   }
+  toast(label);
+}
+function toast(label, ms = 1400) {
   const el = $('#toast'); el.textContent = label; el.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1400);
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms);
 }
 
 results.addEventListener('click', e => {
@@ -350,9 +353,22 @@ $('#mkts').addEventListener('click', e => {
 $('#sess').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sessMode = b.dataset.v; render(); } });
 src.addEventListener('input', render);
 $('#clear').addEventListener('click', () => { src.value = ''; render(); src.focus(); });
+// iPhone shows its own little "Paste" bubble when a page asks for the clipboard; if that bubble
+// isn't tapped the read fails. Then just clear the box and let a normal long-press → Paste do it.
 $('#pasteNew').addEventListener('click', async () => {
-  try { const t = await navigator.clipboard.readText(); src.value = t; render(); }
-  catch { src.value = ''; render(); src.focus(); alert('Your browser blocked reading the clipboard. The box is cleared — long-press it and tap Paste.'); }
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t.trim()) throw 0;
+    src.value = t; render(); toast('Pasted');
+  } catch {
+    src.value = ''; render(); src.focus();
+    toast('Box cleared — long-press it and tap Paste', 2600);
+  }
+});
+// Pasting into the box always replaces what was there, so old levels never mix with new ones.
+src.addEventListener('paste', e => {
+  const t = e.clipboardData && e.clipboardData.getData('text');
+  if (t && t.trim()) { e.preventDefault(); src.value = t; render(); src.blur(); toast('Pasted — old levels replaced'); }
 });
 setInterval(render, 60000);
 render();
